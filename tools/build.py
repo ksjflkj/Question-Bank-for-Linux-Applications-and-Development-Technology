@@ -15,5 +15,8 @@ for name in 'terminal search moon sun settings star book-open book-open-check no
 def dump(a):return json.dumps(a,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 s=read(src/'template.html').replace('/*STYLE*/',read(src/'app.css')).replace('/*JS*/',read(src/'app.js')).replace('/*BANK*/','const DB='+dump(D)+', topics='+dump(categories)+',notes='+dump(notes)+',icons='+dump(icons)+';')
 s=s.replace('<!--LICENSE-->','<!--\nLucide icons\n'+read(lib/'LICENSE').replace('--','—')+'\n-->')
-output.write_text(s,encoding='utf8')
-print('Built',output,output.stat().st_size)
+site=base.parent/'docs'/'index.html'
+site.parent.mkdir(exist_ok=True)
+for target in (output,site):
+    target.write_text(s,encoding='utf8',newline='\n')
+    print('Built',target,target.stat().st_size)

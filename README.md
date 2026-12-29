@@ -1,5 +1,7 @@
 # Linux 题练
 
+**[打开在线刷题页面](https://ksjflkj.github.io/Question-Bank-for-Linux-Applications-and-Development-Technology/)** · [下载单文件离线版](https://github.com/ksjflkj/Question-Bank-for-Linux-Applications-and-Development-Technology/raw/refs/heads/main/docs/index.html)
+
 全国计算机等级考试三级「Linux 应用与开发技术」（科目 71）的个人离线练习工具。构建后只需一个 HTML 文件，可在电脑或手机浏览器里使用，答题数据保存在本机。
 
 - **日常练习** · 按顺序、随机或按知识点刷题，333 道去重题，另有 260 道变式练习。
@@ -7,6 +9,12 @@
 - **复习** · 错题重练、收藏、全文搜索、28 篇知识笔记、进度导入导出。
 
 [使用说明](使用说明.md) · [官方大纲](https://ncre.neea.edu.cn/xhtml1/report/2412/185-1.htm) · [官方样题](https://ncre.neea.edu.cn/xhtml1/category/1507/848-2.htm)
+
+## 静态部署
+
+已编译的网页位于 [docs/index.html](docs/index.html)。GitHub Pages 从 `main` 分支的 `/docs` 目录发布。其他静态托管平台也可以直接使用 `docs` 作为发布目录，无需构建命令。网页内含全部题目和参考答案，请仅用于个人非商业学习。
+
+线上和本地文件的进度分开保存。切换时，请先在原页面右上角的「设置与数据」导出备份，再到新页面导入。导入会覆盖新页面已有的进度。
 
 ## 从源码生成网页
 
@@ -29,7 +37,7 @@ npm ci --prefix tools --ignore-scripts
 .venv/bin/python -X utf8 tools/build.py
 ```
 
-生成的网页已内嵌题库、图标和样式，使用时不需要服务器。移动文件或更换浏览器前，请在网页右上角设置中导出进度。
+构建脚本同时更新本地的 `Linux刷题.html` 和发布用的 `docs/index.html`。更新源码后重新构建，将 `docs/index.html` 一同提交即可更新网站。
 
 ## 代码与测试
 
@@ -40,7 +48,7 @@ npm ci --prefix tools --ignore-scripts
 
 ## 题源与使用范围
 
-本项目用于个人非商业备考。两份题源有重合，部分解析由 AI 生成，题目和评分未经官方审定。公开仓库只包含源码、整理规则与题源引用，生成的完整题库网页请留在本地使用。
+本项目用于个人非商业备考。两份题源有重合，部分解析由 AI 生成，题目和评分未经官方审定。
 
 1. [Ian-Lee01 整理的 Linux 应用与开发技术试题](https://github.com/Ian-Lee01/National-Computer-Rank-Examination-Linux-Application-and-Development-Technology) 源自[尚应锴的备考指南](https://www.bilibili.com/video/BV1Akjjz2ECr/)。作者要求仅限个人学习，禁止商用。
 2. [计算机三级 Linux 备考资料](https://github.com/RenAhsAcme/NCRE-III-Linux) © 2026 刃律 RenAhsAcme。题目及笔记经摘编、校订和重排后，相应部分沿用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可。
