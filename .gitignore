@@ -1,0 +1,15 @@
+# Build artifacts containing third-party exercises and local study material
+/Linux刷题.html
+/*.pdf
+/Linux题练-进度备份*.json
+/tools/intermediate.json
+/tools/ren.txt
+/.impeccable/
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+Thumbs.db

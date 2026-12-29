@@ -1,0 +1,6 @@
+[submodule "tools/ian"]
+	path = tools/ian
+	url = https://github.com/Ian-Lee01/National-Computer-Rank-Examination-Linux-Application-and-Development-Technology.git
+[submodule "tools/ren"]
+	path = tools/ren
+	url = https://github.com/RenAhsAcme/NCRE-III-Linux.git
